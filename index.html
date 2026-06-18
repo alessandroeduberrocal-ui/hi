@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saqsaywaman Pizzería · Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EAD8;
+    --cream-deep:#E9DCC0;
+    --stone:#8C7A63;
+    --stone-dark:#2A2420;
+    --clay:#C1502E;
+    --clay-deep:#9C3D22;
+    --gold:#D4A331;
+    --chili:#7A1F2B;
+    --ink:#2A2420;
+    --paper:#FBF6EC;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  img,svg{display:block;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- zigzag frieze (Saqsaywaman stone wall / Andean textile motif) ---------- */
+  .frieze{
+    height:16px;
+    background:
+      linear-gradient(135deg, var(--stone) 25%, transparent 25%) -10px 0,
+      linear-gradient(225deg, var(--stone) 25%, transparent 25%) -10px 0,
+      linear-gradient(315deg, var(--stone) 25%, transparent 25%) 0 0,
+      linear-gradient(45deg,  var(--stone) 25%, transparent 25%) 0 0;
+    background-size:22px 22px;
+    background-color:var(--cream-deep);
+  }
+  .frieze.dark{
+    background:
+      linear-gradient(135deg, var(--gold) 25%, transparent 25%) -10px 0,
+      linear-gradient(225deg, var(--gold) 25%, transparent 25%) -10px 0,
+      linear-gradient(315deg, var(--gold) 25%, transparent 25%) 0 0,
+      linear-gradient(45deg,  var(--gold) 25%, transparent 25%) 0 0;
+    background-size:22px 22px;
+    background-color:var(--stone-dark);
+  }
+
+  /* ---------- header ---------- */
+  header.site{
+    background:var(--stone-dark);
+    color:var(--paper);
+    padding:22px 5vw 28px;
+    position:relative;
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand .mark{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.9rem;
+    letter-spacing:0.01em;
+    color:var(--paper);
+  }
+  .brand .mark span{color:var(--gold);}
+  .brand .sub{
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--stone);
+    opacity:0.9;
+  }
+
+  .lang-select{
+    display:flex;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(212,163,49,0.35);
+    border-radius:999px;
+    padding:4px;
+    gap:2px;
+  }
+  .lang-select button{
+    border:none;
+    background:transparent;
+    color:var(--paper);
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.04em;
+    transition:background .25s, color .25s;
+  }
+  .lang-select button.active{
+    background:var(--gold);
+    color:var(--stone-dark);
+  }
+  .lang-select button:not(.active):hover{
+    background:rgba(212,163,49,0.18);
+  }
+
+  .hero{
+    margin-top:26px;
+    max-width:680px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3rem);
+    line-height:1.05;
+    color:var(--paper);
+  }
+  .hero h1 em{
+    color:var(--gold);
+    font-style:italic;
+  }
+  .hero p{
+    margin-top:14px;
+    color:var(--cream-deep);
+    font-size:1.02rem;
+    line-height:1.55;
+    max-width:520px;
+  }
+  .hero .cta{
+    margin-top:22px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--clay);
+    color:var(--paper);
+    border:none;
+    padding:13px 24px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.92rem;
+    letter-spacing:0.02em;
+    box-shadow:0 6px 18px rgba(193,80,46,0.35);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .hero .cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(193,80,46,0.45);}
+
+  /* ---------- nav tabs ---------- */
+  .tabs-wrap{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--paper);
+    border-bottom:1px solid var(--cream-deep);
+  }
+  .tabs{
+    display:flex;
+    gap:6px;
+    max-width:1080px;
+    margin:0 auto;
+    padding:12px 5vw;
+    overflow-x:auto;
+  }
+  .tabs button{
+    border:1.5px solid var(--cream-deep);
+    background:var(--cream);
+    color:var(--ink);
+    padding:9px 18px;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:700;
+    white-space:nowrap;
+    transition:all .2s;
+  }
+  .tabs button.active{
+    background:var(--stone-dark);
+    border-color:var(--stone-dark);
+    color:var(--gold);
+  }
+
+  /* ---------- main / sections ---------- */
+  main{max-width:1080px;margin:0 auto;padding:0 5vw 80px;}
+
+  .category{margin-top:46px;}
+  .category-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .category-head h2{
+    font-size:1.55rem;
+    color:var(--clay-deep);
+  }
+  .category-head .qu-label{
+    font-size:0.78rem;
+    color:var(--stone);
+    font-style:italic;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:22px;
+  }
+
+  .card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--cream-deep);
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 26px rgba(42,36,32,0.12);
+  }
+  .card-art{
+    background:var(--cream-deep);
+    aspect-ratio:1/0.72;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+  }
+  .card-art svg{width:124px;height:124px;}
+  .card-body{
+    padding:16px 18px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+  }
+  .card-body h3{font-size:1.12rem;}
+  .card-body p{
+    margin:0;
+    font-size:0.86rem;
+    line-height:1.45;
+    color:#5b5044;
+    flex:1;
+  }
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:6px;
+  }
+  .price-tag{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.05rem;
+    background:var(--gold);
+    color:var(--stone-dark);
+    padding:5px 12px;
+    border-radius:8px;
+    transform:rotate(-2deg);
+  }
+  .order-link{
+    font-size:0.78rem;
+    font-weight:700;
+    color:var(--clay-deep);
+    text-decoration:none;
+    border-bottom:1.5px solid var(--clay-deep);
+    padding-bottom:1px;
+    transition:color .2s,border-color .2s;
+  }
+  .order-link:hover{color:var(--chili);border-color:var(--chili);}
+
+  footer{
+    background:var(--stone-dark);
+    color:var(--cream-deep);
+    padding:34px 5vw 30px;
+  }
+  footer .foot-inner{
+    max-width:1080px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:18px;
+  }
+  footer h4{
+    font-family:'Fraunces',serif;
+    color:var(--gold);
+    font-size:1.1rem;
+    margin:0 0 6px;
+  }
+  footer p{margin:0;font-size:0.85rem;line-height:1.6;}
+
+  @media (max-width:560px){
+    .topbar{justify-content:flex-start;}
+    .lang-select{order:2;}
+    .hero{margin-top:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="topbar">
+    <div class="brand">
+      <span class="mark">SAQSAY<span>WAMAN</span></span>
+      <span class="sub" data-i18n="brandSub">Pizzería andina</span>
+    </div>
+    <div class="lang-select" role="group" aria-label="Idioma / Language / Simi">
+      <button data-lang="es" class="active">ES</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="qu">QU</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1 data-i18n="heroTitle">Piedra, fuego y <em>sazón andina</em></h1>
+    <p data-i18n="heroSub">Pizzas horneadas a leña con el carácter de los Andes: queso andino, rocoto, choclo y los clásicos de siempre. Hechas en Cusco, pensadas para compartir.</p>
+    <button class="cta" data-i18n="heroCta" onclick="document.getElementById('menu-top').scrollIntoView({behavior:'smooth'})">Ver el menú ↓</button>
+  </div>
+</header>
+
+<div class="frieze dark"></div>
+
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main id="menu-top">
+  <div id="categories"></div>
+</main>
+
+<div class="frieze"></div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h4 data-i18n="footAddrTitle">Visítanos</h4>
+      <p data-i18n="footAddr">Calle Saphi 214, Cusco, Perú</p>
+      <p data-i18n="footHours">Todos los días · 12:00 – 23:00</p>
+    </div>
+    <div>
+      <h4 data-i18n="footOrderTitle">Pedidos</h4>
+      <p data-i18n="footOrder">WhatsApp +51 984 000 000</p>
+      <p data-i18n="footNote">Delivery en Cusco y alrededores</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   I18N — Spanish / English / Quechua (Quechua kept respectfully
+   simple: a stylistic touch, not a certified translation)
+   ============================================================ */
+const UI = {
+  es:{
+    brandSub:"Pizzería andina",
+    heroTitle:'Piedra, fuego y <em>sazón andina</em>',
+    heroSub:"Pizzas horneadas a leña con el carácter de los Andes: queso andino, rocoto, choclo y los clásicos de siempre. Hechas en Cusco, pensadas para compartir.",
+    heroCta:"Ver el menú ↓",
+    tabAll:"Todo",
+    catClassic:"Pizzas Clásicas",
+    catClassicSub:"Las de toda la vida",
+    catAndean:"Pizzas Andinas",
+    catAndeanSub:"Anti Pizzakuna · sabor de los Andes",
+    catDrinks:"Bebidas y Postres",
+    catDrinksSub:"Para cerrar bien",
+    orderLink:"Pedir →",
+    footAddrTitle:"Visítanos",
+    footAddr:"Calle Saphi 214, Cusco, Perú",
+    footHours:"Todos los días · 12:00 – 23:00",
+    footOrderTitle:"Pedidos",
+    footOrder:"WhatsApp +51 984 000 000",
+    footNote:"Delivery en Cusco y alrededores"
+  },
+  en:{
+    brandSub:"Andean pizzeria",
+    heroTitle:'Stone, fire and <em>Andean flavor</em>',
+    heroSub:"Wood-fired pizzas with the character of the Andes: highland cheese, rocoto pepper, corn and the classics you already love. Made in Cusco, made for sharing.",
+    heroCta:"See the menu ↓",
+    tabAll:"All",
+    catClassic:"Classic Pizzas",
+    catClassicSub:"The everyday favorites",
+    catAndean:"Andean Pizzas",
+    catAndeanSub:"Anti Pizzas · flavor from the Andes",
+    catDrinks:"Drinks & Desserts",
+    catDrinksSub:"To finish things right",
+    orderLink:"Order →",
+    footAddrTitle:"Visit us",
+    footAddr:"Saphi Street 214, Cusco, Peru",
+    footHours:"Open daily · 12:00 – 23:00",
+    footOrderTitle:"Orders",
+    footOrder:"WhatsApp +51 984 000 000",
+    footNote:"Delivery in Cusco and nearby areas"
+  },
+  qu:{
+    brandSub:"Anti pizzeria",
+    heroTitle:'Rumi, nina, <em>anti misk\'i</em>',
+    heroSub:"Q'illu ninapi ruwasqa pizzakuna, Antikunap kallpanwan: anti qiso, rocoto, sara, ñawpaq mikhunakunapas. Qusqupi ruwasqa, tukuy kuska mikhunapaq.",
+    heroCta:"Mikhuna qillqata qhaway ↓",
+    tabAll:"Llapan",
+    catClassic:"Ñawpaq Pizzakuna",
+    catClassicSub:"Sapa p'unchay mikhuna",
+    catAndean:"Anti Pizzakuna",
+    catAndeanSub:"Antikunap misk'in",
+    catDrinks:"Ujyanakuna · Miskikuna",
+    catDrinksSub:"Allinta tukunapaq",
+    orderLink:"Mañakuy →",
+    footAddrTitle:"Watukuwayku",
+    footAddr:"Saphi Ñan 214, Qusqu, Piruw",
+    footHours:"Tukuy p'unchay · 12:00 – 23:00",
+    footOrderTitle:"Mañakuykuna",
+    footOrder:"WhatsApp +51 984 000 000",
+    footNote:"Apachimuy Qusqupi ima muyuriqninpipas"
+  }
+};
+
+/* ============================================================
+   DISHES
+   ============================================================ */
+const DISHES = [
+  {
+    id:"margherita", kind:"pizza", category:"classic", price:28,
+    icon:{toppings:[
+      {shape:"ellipse", color:"#3F6B3A", x:30,y:34,rx:7,ry:4,rot:25},
+      {shape:"ellipse", color:"#3F6B3A", x:66,y:58,rx:7,ry:4,rot:-20},
+      {shape:"ellipse", color:"#3F6B3A", x:42,y:70,rx:7,ry:4,rot:5},
+      {shape:"circle", color:"#D9684B", x:55,y:32,r:7},
+      {shape:"circle", color:"#D9684B", x:32,y:58,r:6}
+    ]},
+    name:{es:"Margherita", en:"Margherita", qu:"Margherita"},
+    desc:{
+      es:"Tomate, mozzarella fresca y albahaca de la huerta.",
+      en:"Tomato, fresh mozzarella and garden basil.",
+      qu:"Tomate, mozzarella, albahaca."
+    }
+  },
+  {
+    id:"pepperoni", kind:"pizza", category:"classic", price:32,
+    icon:{toppings:[
+      {shape:"circle", color:"#8C2F2F", x:32,y:34,r:9},
+      {shape:"circle", color:"#8C2F2F", x:64,y:32,r:9},
+      {shape:"circle", color:"#8C2F2F", x:50,y:58,r:9},
+      {shape:"circle", color:"#8C2F2F", x:26,y:65,r:8},
+      {shape:"circle", color:"#8C2F2F", x:72,y:64,r:8},
+      {shape:"ellipse", color:"#4F6B3A", x:48,y:42,rx:3,ry:2,rot:0}
+    ]},
+    name:{es:"Pepperoni", en:"Pepperoni", qu:"Pepperoni"},
+    desc:{
+      es:"Doble pepperoni, mozzarella y un toque de orégano.",
+      en:"Double pepperoni, mozzarella and a touch of oregano.",
+      qu:"Pepperoni, mozzarella, orégano k'itu."
+    }
+  },
+  {
+    id:"hawaiana", kind:"pizza", category:"classic", price:30,
+    icon:{toppings:[
+      {shape:"ellipse", color:"#D98C8C", x:34,y:36,rx:8,ry:5,rot:15},
+      {shape:"ellipse", color:"#D98C8C", x:62,y:60,rx:8,ry:5,rot:-10},
+      {shape:"ellipse", color:"#E8B23D", x:58,y:34,rx:6,ry:6,rot:0},
+      {shape:"ellipse", color:"#E8B23D", x:30,y:62,rx:6,ry:6,rot:0},
+      {shape:"ellipse", color:"#E8B23D", x:50,y:50,rx:6,ry:6,rot:0}
+    ]},
+    name:{es:"Hawaiana", en:"Hawaiian", qu:"Hawaiana"},
+    desc:{
+      es:"Jamón, piña caramelizada y mozzarella.",
+      en:"Ham, caramelized pineapple and mozzarella.",
+      qu:"Jamón, piña, mozzarella."
+    }
+  },
+  {
+    id:"anti-andina", kind:"pizza", category:"andean", price:36,
+    icon:{toppings:[
+      {shape:"circle", color:"#A4231C", x:50,y:48,r:10},
+      {shape:"ellipse", color:"#F2C14E", x:30,y:32,rx:5,ry:7,rot:10},
+      {shape:"ellipse", color:"#F2C14E", x:70,y:34,rx:5,ry:7,rot:-10},
+      {shape:"ellipse", color:"#F2C14E", x:28,y:66,rx:5,ry:7,rot:5},
+      {shape:"ellipse", color:"#F2C14E", x:72,y:64,rx:5,ry:7,rot:-5},
+      {shape:"ellipse", color:"#4F6B3A", x:50,y:28,rx:4,ry:2,rot:0},
+      {shape:"ellipse", color:"#4F6B3A", x:50,y:72,rx:4,ry:2,rot:0}
+    ]},
+    name:{es:"Anti Andina", en:"Anti Andean", qu:"Anti Andina"},
+    desc:{
+      es:"Queso andino, rocoto, choclo y huacatay. La más pedida de la casa.",
+      en:"Highland cheese, rocoto pepper, Andean corn and huacatay herb. The house favorite.",
+      qu:"Anti qiso, rocoto, sara, wakatay. Wasipi aswan munasqa."
+    }
+  },
+  {
+    id:"lomo-saltado", kind:"pizza", category:"andean", price:38,
+    icon:{toppings:[
+      {shape:"ellipse", color:"#7A4B2A", x:34,y:38,rx:8,ry:4,rot:20},
+      {shape:"ellipse", color:"#7A4B2A", x:60,y:58,rx:8,ry:4,rot:-15},
+      {shape:"ellipse", color:"#7A4B2A", x:42,y:64,rx:7,ry:4,rot:5},
+      {shape:"ellipse", color:"#C9A6C9", x:55,y:32,rx:5,ry:3,rot:30},
+      {shape:"ellipse", color:"#C9A6C9", x:30,y:58,rx:5,ry:3,rot:-10},
+      {shape:"circle", color:"#D9684B", x:68,y:40,r:5},
+      {shape:"rect", color:"#E8C468", x:46,y:46,w:10,h:4,rot:35}
+    ]},
+    name:{es:"Lomo Saltado", en:"Lomo Saltado", qu:"Lomo Saltado"},
+    desc:{
+      es:"Carne salteada, cebolla, tomate, papas crocantes y un toque de sillao.",
+      en:"Stir-fried beef, onion, tomato, crispy fries and a touch of soy sauce.",
+      qu:"Aycha t'impusqa, siwilla, tomate, papa wayk'usqa."
+    }
+  },
+  {
+    id:"rocoto-relleno", kind:"pizza", category:"andean", price:35,
+    icon:{toppings:[
+      {shape:"circle", color:"#A4231C", x:50,y:46,r:14},
+      {shape:"circle", color:"#7A4B2A", x:30,y:64,r:6},
+      {shape:"circle", color:"#7A4B2A", x:70,y:62,r:6},
+      {shape:"ellipse", color:"#C9A06A", x:34,y:30,rx:4,ry:3,rot:10},
+      {shape:"ellipse", color:"#C9A06A", x:66,y:30,rx:4,ry:3,rot:-10},
+      {shape:"ellipse", color:"#C9A06A", x:50,y:24,rx:4,ry:3,rot:0}
+    ]},
+    name:{es:"Rocoto Relleno", en:"Stuffed Rocoto", qu:"Rocoto Relleno"},
+    desc:{
+      es:"Rocoto picante, carne molida, queso fundido y maní tostado.",
+      en:"Spicy rocoto pepper, ground beef, melted cheese and toasted peanuts.",
+      qu:"Rocoto kallpasapa, aycha t'aqasqa, qiso, inchik kunkasqa."
+    }
+  },
+  {
+    id:"chicha-morada", kind:"drink", category:"drinks", price:8,
+    icon:{liquid:"#4B2356"},
+    name:{es:"Chicha Morada", en:"Purple Corn Drink", qu:"Kulli Sara Ujyana"},
+    desc:{
+      es:"Bebida fría de maíz morado con canela y fruta.",
+      en:"Cold purple corn drink with cinnamon and fruit.",
+      qu:"Kulli sarawan ruwasqa ch'iri ujyana."
+    }
+  },
+  {
+    id:"inca-kola", kind:"drink", category:"drinks", price:6,
+    icon:{liquid:"#D9B233"},
+    name:{es:"Gaseosa peruana", en:"Peruvian soda", qu:"Piruw gaseosa"},
+    desc:{
+      es:"La gaseosa dorada de sabor único, bien fría.",
+      en:"The golden, uniquely-flavored Peruvian soda, ice cold.",
+      qu:"Q'illu gaseosa, ch'iri, sumaq misk'i."
+    }
+  },
+  {
+    id:"suspiro", kind:"dessert", category:"drinks", price:12,
+    icon:{base:"#D9A85C"},
+    name:{es:"Suspiro a la Limeña", en:"Suspiro Limeño", qu:"Suspiro Limeña"},
+    desc:{
+      es:"Manjar blanco suave coronado con merengue al oporto.",
+      en:"Smooth caramel custard topped with port-wine meringue.",
+      qu:"Misk'i ñukñu, patapi pukllaq merengue."
+    }
+  },
+  {
+    id:"tiramisu", kind:"dessert", category:"drinks", price:14,
+    icon:{base:"#E7D8B8", dust:"#4A2E1E"},
+    name:{es:"Tiramisú", en:"Tiramisu", qu:"Tiramisú"},
+    desc:{
+      es:"Capas de café, cacao y mascarpone bien cremoso.",
+      en:"Layers of coffee, cocoa and creamy mascarpone.",
+      qu:"Café, cacao, mascarpone phant'asqa."
+    }
+  }
+];
+
+const CATEGORY_ORDER = ["classic","andean","drinks"];
+const CATEGORY_KEYS = {
+  classic:{title:"catClassic", sub:"catClassicSub"},
+  andean:{title:"catAndean", sub:"catAndeanSub"},
+  drinks:{title:"catDrinks", sub:"catDrinksSub"}
+};
+
+let currentLang = "es";
+
+/* ---------------- icon builders ---------------- */
+function shapeSVG(t){
+  if(t.shape==="circle") return `<circle cx="${t.x}" cy="${t.y}" r="${t.r}" fill="${t.color}"/>`;
+  if(t.shape==="ellipse") return `<ellipse cx="${t.x}" cy="${t.y}" rx="${t.rx}" ry="${t.ry}" fill="${t.color}" transform="rotate(${t.rot} ${t.x} ${t.y})"/>`;
+  if(t.shape==="rect") return `<rect x="${t.x-t.w/2}" y="${t.y-t.h/2}" width="${t.w}" height="${t.h}" rx="1.5" fill="${t.color}" transform="rotate(${t.rot} ${t.x} ${t.y})"/>`;
+  return "";
+}
+
+function pizzaIcon(dish){
+  const tops = dish.icon.toppings.map(shapeSVG).join("");
+  return `
+  <svg viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" fill="#DEB572"/>
+    <circle cx="50" cy="50" r="38" fill="#C1502E"/>
+    <circle cx="50" cy="50" r="34" fill="#F2D88F"/>
+    ${tops}
+  </svg>`;
+}
+
+function drinkIcon(dish){
+  return `
+  <svg viewBox="0 0 100 100">
+    <polygon points="34,18 66,18 60,82 40,82" fill="none" stroke="#2A2420" stroke-width="3"/>
+    <polygon points="38,38 62,38 58,80 42,80" fill="${dish.icon.liquid}"/>
+    <circle cx="46" cy="50" r="2.4" fill="#FBF6EC" opacity="0.7"/>
+    <circle cx="54" cy="62" r="2" fill="#FBF6EC" opacity="0.6"/>
+    <rect x="48" y="6" width="4" height="18" rx="2" fill="#2A2420"/>
+  </svg>`;
+}
+
+function dessertIcon(dish){
+  const dust = dish.icon.dust ? `
+    <circle cx="38" cy="38" r="1.6" fill="${dish.icon.dust}"/>
+    <circle cx="50" cy="32" r="1.6" fill="${dish.icon.dust}"/>
+    <circle cx="62" cy="40" r="1.6" fill="${dish.icon.dust}"/>
+    <circle cx="44" cy="46" r="1.6" fill="${dish.icon.dust}"/>
+    <circle cx="58" cy="50" r="1.6" fill="${dish.icon.dust}"/>` : `
+    <path d="M30 38 Q50 24 70 38" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round"/>`;
+  return `
+  <svg viewBox="0 0 100 100">
+    <ellipse cx="50" cy="78" rx="38" ry="8" fill="#DCD0B4"/>
+    <path d="M22 78 Q22 30 50 28 Q78 30 78 78 Z" fill="${dish.icon.base}"/>
+    ${dust}
+  </svg>`;
+}
+
+function renderIcon(dish){
+  if(dish.kind==="pizza") return pizzaIcon(dish);
+  if(dish.kind==="drink") return drinkIcon(dish);
+  return dessertIcon(dish);
+}
+
+/* ---------------- render ---------------- */
+function buildTabs(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.textContent = UI[currentLang].tabAll;
+  allBtn.className = "active";
+  allBtn.dataset.cat = "all";
+  tabs.appendChild(allBtn);
+
+  CATEGORY_ORDER.forEach(cat=>{
+    const b = document.createElement("button");
+    b.textContent = UI[currentLang][CATEGORY_KEYS[cat].title];
+    b.dataset.cat = cat;
+    tabs.appendChild(b);
+  });
+
+  tabs.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      tabs.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.cat;
+      if(cat==="all"){
+        document.getElementById("menu-top").scrollIntoView({behavior:"smooth"});
+      }else{
+        document.getElementById("cat-"+cat).scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  });
+}
+
+function buildCategories(){
+  const wrap = document.getElementById("categories");
+  wrap.innerHTML = "";
+  CATEGORY_ORDER.forEach(cat=>{
+    const section = document.createElement("section");
+    section.className = "category";
+    section.id = "cat-"+cat;
+
+    const head = document.createElement("div");
+    head.className = "category-head";
+    head.innerHTML = `<h2>${UI[currentLang][CATEGORY_KEYS[cat].title]}</h2>
+      <span class="qu-label">${UI[currentLang][CATEGORY_KEYS[cat].sub]}</span>`;
+    section.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    DISHES.filter(d=>d.category===cat).forEach(dish=>{
+      const card = document.createElement("div");
+      card.className = "card";
+      const waText = encodeURIComponent(
+        (currentLang==="en" ? "I'd like to order: " : currentLang==="qu" ? "Mañakuyta munani: " : "Quiero pedir: ")
+        + dish.name[currentLang]
+      );
+      card.innerHTML = `
+        <div class="card-art">${renderIcon(dish)}</div>
+        <div class="card-body">
+          <h3>${dish.name[currentLang]}</h3>
+          <p>${dish.desc[currentLang]}</p>
+          <div class="card-footer">
+            <span class="price-tag">S/ ${dish.price}</span>
+            <a class="order-link" href="https://wa.me/51984000000?text=${waText}" target="_blank" rel="noopener">${UI[currentLang].orderLink}</a>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    wrap.appendChild(section);
+  });
+}
+
+function applyStaticI18n(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(UI[currentLang][key] !== undefined){
+      el.innerHTML = UI[currentLang][key];
+    }
+  });
+  document.documentElement.lang = currentLang;
+}
+
+function render(){
+  applyStaticI18n();
+  buildTabs();
+  buildCategories();
+}
+
+document.querySelectorAll(".lang-select button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".lang-select button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentLang = btn.dataset.lang;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
